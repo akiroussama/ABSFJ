@@ -92,6 +92,13 @@
       const normalized = data.publications.map(normalize);
       // Validate the complete response before changing any archived card.
       if (normalized.some(publication => !publication)) return;
+      const featured = normalized.find(publication => publication.id === "team-building-ras-jbel");
+      if (featured) {
+        const title = document.getElementById("feature-film-title");
+        const description = document.getElementById("feature-film-description");
+        if (title) title.textContent = featured.title;
+        if (description) description.textContent = featured.summary || featured.body;
+      }
       const hidden = new Set(data.hiddenIds);
       const records = [...new Map(normalized.map(publication => [publication.id, publication])).values()]
         .filter(publication => !hidden.has(publication.id))
